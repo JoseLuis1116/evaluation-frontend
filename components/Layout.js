@@ -1,28 +1,27 @@
-import Link from 'next/link'
-import dynamic from 'next/dynamic'
-const Cookies = dynamic(() => import('js-cookie'), { ssr: false })
+// frontend/components/Layout.js
 import { useRouter } from 'next/router'
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 
 export default function Layout({ children }) {
   const router = useRouter()
   const [username, setUsername] = useState(null)
 
   useEffect(() => {
-    const token = Cookies.get('token')
+    const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null
+    const u = typeof window !== 'undefined' ? localStorage.getItem('username') : null
     if (!token && router.pathname !== '/login' && router.pathname !== '/register') {
       router.push('/login')
     }
-    // Podrías decodificar el token para obtener el username
-  }, [])
+    setUsername(u)
+  }, [router])
 
   const logout = () => {
-    Cookies.remove('token')
+    localStorage.clear()
     router.push('/login')
   }
 
   return (
-    <Layout>
     <>
       <header>
         <nav>
@@ -37,6 +36,5 @@ export default function Layout({ children }) {
         <p>Proyecto DSS1 – 2025</p>
       </footer>
     </>
-    </Layout>
   )
 }

@@ -1,13 +1,16 @@
-import { Html, Head, Main, NextScript } from "next/document";
+// frontend/pages/_document.js
+import Document, { Html, Head, Main, NextScript } from 'next/document'
 
-export default function Document() {
-  return (
-    <Html lang="en">
-      <Head />
-      <body className="antialiased">
-        <Main />
-        <NextScript />
-      </body>
-    </Html>
-  );
+export default class MyDocument extends Document {
+  render() {
+    return (
+      <Html lang="es">
+        <Head />
+        <body className="antialiased bg-bg text-text">
+          <Main />
+          <NextScript />
+        </body>
+      </Html>
+    )
+  }
 }
